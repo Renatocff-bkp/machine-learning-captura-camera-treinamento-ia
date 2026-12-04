@@ -1,0 +1,16 @@
+{
+  "name": "hand-drawing-shape-guesser",
+  "version": "1.0.0",
+  "description": "Classificador de formas desenhadas no ar com a mão (pinça na webcam), com rede neural e autograd escritos do zero em TypeScript, sem dependências.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run server.ts",
+    "dev": "bun --hot run server.ts",
+    "generate": "bun run src/cli/generate.ts",
+    "train": "bun run src/cli/train.ts",
+    "evaluate": "bun run src/cli/evaluate.ts",
+    "ablation": "bun run src/cli/ablation.ts",
+    "test": "bun test"
+  }
+}

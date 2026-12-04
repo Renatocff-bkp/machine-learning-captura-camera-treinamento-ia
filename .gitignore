@@ -1,0 +1,35 @@
+# Dependências (o projeto não tem, mas protege contra instalações acidentais)
+node_modules/
+bun.lock
+bun.lockb
+package-lock.json
+
+# Build estático
+dist/
+
+# Relatórios e logs gerados por generate / train / evaluate / ablation.
+# As evidências oficiais ficam versionadas em docs/evidencias/.
+reports/
+*.log
+
+# Modelos treinados localmente. Só o modelo oficial é versionado.
+models/*.json
+!models/shape-mlp.json
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Cobertura de testes
+coverage/
+
+# Editores e ferramentas locais
+.vscode/
+.idea/
+.claude/
+*.swp
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

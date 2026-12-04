@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hand Drawing Shape Guesser</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Hand Drawing Shape Guesser</h1>
+      <p class="sub">Desenhe no ar com a pinça (polegar + indicador). A rede neural tenta adivinhar a forma enquanto você desenha.</p>
+    </div>
+    <span class="pill" id="status" data-kind="idle">Carregando modelo…</span>
+  </header>
+
+  <main class="stage">
+    <section class="pane">
+      <div class="pane-head">
+        <h2>Câmera</h2>
+        <span class="pinch" id="pinch" data-active="false"><i></i><span id="pinchText">Pinça: —</span></span>
+      </div>
+      <div class="frame">
+        <canvas id="cam" width="640" height="480" aria-label="Imagem da webcam"></canvas>
+        <video id="video" playsinline muted hidden></video>
+        <div class="overlay" id="camOverlay">
+          <p id="camMessage">A câmera está desligada. Você pode desenhar com o mouse ou o dedo na lousa ao lado.</p>
+          <button id="btnCamera" class="btn primary">Ativar câmera</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-head">
+        <h2>Lousa</h2>
+        <span class="mode" id="mode">Modo: mouse / toque</span>
+      </div>
+      <div class="frame">
+        <canvas id="board" width="640" height="480" aria-label="Lousa de desenho"></canvas>
+        <p class="board-hint" id="boardHint">Desenhe um círculo, um quadrado ou um triângulo</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel">
+    <article class="card guess-card">
+      <h3>Palpite da rede</h3>
+      <p class="guess" id="guess">—</p>
+      <p class="confidence" id="confidence">Comece a desenhar.</p>
+      <div class="bars" id="bars"></div>
+    </article>
+
+    <article class="card">
+      <h3>O que a rede vê <small>28 × 28</small></h3>
+      <div class="seen">
+        <canvas id="preview" width="28" height="28" aria-label="Imagem 28 por 28 enviada à rede"></canvas>
+        <dl class="stats">
+          <div><dt>Tinta</dt><dd id="sInk">0 px</dd></div>
+          <div><dt>Inferência</dt><dd id="sMs">–</dd></div>
+          <div><dt>Palpites</dt><dd id="sCount">0</dd></div>
+          <div><dt>Modelo</dt><dd id="sModel">–</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>Controles</h3>
+      <div class="btn-row">
+        <button id="btnClear" class="btn">Limpar <kbd>C</kbd></button>
+        <button id="btnUndo" class="btn">Desfazer <kbd>Z</kbd></button>
+      </div>
+      <label class="slider">
+        <span>Sensibilidade da pinça <output id="sensOut">0.30</output></span>
+        <input id="sens" type="range" min="0.15" max="0.5" step="0.01" value="0.30" />
+      </label>
+      <p class="help">Razão atual polegar–indicador / tamanho da mão: <b id="ratio">—</b>. A pinça liga abaixo do limiar e solta acima de limiar + 0,15.</p>
+    </article>
+
+    <article class="card">
+      <h3>Desafio</h3>
+      <p class="target" id="target">Clique em <b>Novo desafio</b> e desenhe a forma pedida.</p>
+      <div class="btn-row">
+        <button id="btnChallenge" class="btn primary">Novo desafio</button>
+        <button id="btnCheck" class="btn" disabled>Conferir <kbd>Enter</kbd></button>
+      </div>
+      <p class="result" id="result"></p>
+      <p class="score" id="score">Placar: 0 de 0</p>
+    </article>
+  </section>
+
+  <script type="module" src="./src/app/main.ts"></script>
+</body>
+</html>

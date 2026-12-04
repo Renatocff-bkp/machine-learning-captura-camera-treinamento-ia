@@ -1,0 +1,22 @@
+$ bun run src/cli/train.ts
+Hand Drawing Shape Guesser · treino
+Arquitetura 784 → 128 → 64 → 3 · semente 1 · lote 64 · lr 0.002
+Dataset: 24000 imagens de treino (1ac93eaa-3d525585), 9600 de validação (d6f1f012-a31c8645) em 2.4 s
+
+ época  lr        loss treino  acc treino  loss val  acc val (30–100%)  acc val (100%)
+    1  2.00e-3       0.2221       91.0%    0.1248              95.6%          100.0%  6.3 s ★ melhor
+    2  1.99e-3       0.0928       96.6%    0.1118              96.2%           99.9%  6.1 s ★ melhor
+    3  1.97e-3       0.0634       97.5%    0.0839              97.2%           99.9%  5.9 s ★ melhor
+    4  1.95e-3       0.0513       98.0%    0.0927              96.9%          100.0%  5.9 s
+    5  1.93e-3       0.0421       98.3%    0.1038              96.5%           99.9%  5.8 s
+    6  1.90e-3       0.0400       98.4%    0.1782              95.0%           99.3%  5.8 s
+    7  1.86e-3       0.0350       98.6%    0.0993              96.8%           99.8%  5.6 s
+    8  1.82e-3       0.0300       98.7%    0.0899              97.1%           99.9%  5.6 s
+    9  1.77e-3       0.0301       98.8%    0.1120              96.8%          100.0%  5.6 s
+
+Early stopping: 6 épocas sem melhora na validação.
+Melhor época: 3 · validação 97.2% (30–100% do traço), 99.9% (completo)
+Parâmetros: 108.931 · tempo de treino 53 s
+Modelo salvo em models/shape-mlp.json
+Curva de loss por época: reports/train_2026-12-03_21-41-45.csv
+Gráficos: reports/train_2026-12-03_21-41-45_loss.svg e _acc.svg

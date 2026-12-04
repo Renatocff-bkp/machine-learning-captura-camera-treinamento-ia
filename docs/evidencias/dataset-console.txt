@@ -1,0 +1,14 @@
+$ bun run src/cli/generate.ts
+Gerando o dataset sintético
+
+| Conjunto | Formas | Imagens 28×28 | Círculo | Quadrado | Triângulo | Completas | Sementes          | Impressão digital |
+|----------|--------|---------------|---------|----------|-----------|-----------|-------------------|-------------------|
+| train    | 60000  | 60000         | 20000   | 20000    | 20000     | 17848     | 1000000 … 1059999 | f1dae75a-1014e125 |
+| val      | 1200   | 9600          | 3200    | 3200     | 3200      | 1200      | 2000000 … 2001199 | d6f1f012-a31c8645 |
+| test     | 3000   | 24000         | 8000    | 8000     | 8000      | 3000      | 3000000 … 3002999 | 66c08640-b2ec0305 |
+| stress   | 1500   | 12000         | 4000    | 4000     | 4000      | 1500      | 4000000 … 4001499 | 63f43c2b-a2ec7865 |
+
+Gerado em 8.1 s.
+Amostras em data/amostras.png, data/amostras-estresse.png e data/amostras.json
+Manifesto em data/manifesto.json
+Relatório: reports/dataset_2026-12-03_21-49-07.md

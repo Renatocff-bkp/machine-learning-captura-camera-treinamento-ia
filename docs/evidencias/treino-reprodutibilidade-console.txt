@@ -1,0 +1,23 @@
+$ bun run src/cli/train.ts --out models/repro-check.json
+Hand Drawing Shape Guesser · treino
+Arquitetura 784 → 128 → 64 → 3 · semente 1 · lote 64 · lr 0.002
+Dataset: 60000 imagens de treino (f1dae75a-1014e125), 9600 de validação (d6f1f012-a31c8645) em 7.1 s
+
+ época  lr        loss treino  acc treino  loss val  acc val (30–100%)  acc val (100%)
+    1  1.99e-3       0.1449       94.3%    0.0854              96.8%           99.8%  18.0 s ★ melhor
+    2  1.95e-3       0.0680       97.5%    0.0919              96.9%           99.9%  16.8 s
+    3  1.90e-3       0.0547       97.9%    0.0832              97.0%          100.0%  12.6 s ★ melhor
+    4  1.82e-3       0.0474       98.2%    0.0703              97.5%           99.9%  13.4 s ★ melhor
+    5  1.72e-3       0.0430       98.3%    0.0616              97.8%          100.0%  11.9 s ★ melhor
+    6  1.61e-3       0.0359       98.6%    0.0632              97.8%          100.0%  14.0 s
+    7  1.48e-3       0.0331       98.7%    0.0826              97.4%           99.8%  13.6 s
+    8  1.34e-3       0.0291       98.8%    0.0662              97.8%           99.9%  15.0 s
+    9  1.20e-3       0.0271       98.9%    0.0658              97.9%          100.0%  14.9 s
+   10  1.05e-3       0.0230       99.1%    0.0630              98.1%          100.0%  12.0 s
+
+Early stopping: 5 épocas sem melhora na validação.
+Melhor época: 5 · validação 97.8% (30–100% do traço), 100.0% (completo)
+Parâmetros: 108.931 · tempo de treino 142 s
+Modelo salvo em models/repro-check.json
+Curva de loss por época: reports/train_2026-12-03_21-51-49.csv
+Gráficos: reports/train_2026-12-03_21-51-49_loss.svg e _acc.svg

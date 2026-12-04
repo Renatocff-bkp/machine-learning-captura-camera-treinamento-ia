@@ -1,0 +1,172 @@
+{
+  "description": "Dataset sintético do Hand Drawing Shape Guesser. Regenerável com `bun run generate`.",
+  "generator": {
+    "board": {
+      "width": 640,
+      "height": 480
+    },
+    "size": [
+      70,
+      260
+    ],
+    "circleAspect": [
+      0.75,
+      1.33
+    ],
+    "squareAspect": [
+      0.7,
+      1.4
+    ],
+    "squareRotationDeg": 35,
+    "squareCornerRadius": [
+      0,
+      0.35
+    ],
+    "triangleCornerRadius": [
+      0,
+      0.18
+    ],
+    "triangleMinAngleDeg": 25,
+    "shear": 0.12,
+    "closure": [
+      -0.07,
+      0.09
+    ],
+    "wobble": [
+      0,
+      0.035
+    ],
+    "jitter": [
+      0,
+      0.008
+    ],
+    "points": [
+      28,
+      110
+    ],
+    "splitChance": 0.12
+  },
+  "generatorStress": {
+    "board": {
+      "width": 640,
+      "height": 480
+    },
+    "size": [
+      70,
+      260
+    ],
+    "circleAspect": [
+      0.6,
+      1.66
+    ],
+    "squareAspect": [
+      0.6,
+      1.66
+    ],
+    "squareRotationDeg": 45,
+    "squareCornerRadius": [
+      0,
+      0.35
+    ],
+    "triangleCornerRadius": [
+      0,
+      0.18
+    ],
+    "triangleMinAngleDeg": 25,
+    "shear": 0.2,
+    "closure": [
+      -0.15,
+      0.15
+    ],
+    "wobble": [
+      0.03,
+      0.06
+    ],
+    "jitter": [
+      0.006,
+      0.015
+    ],
+    "points": [
+      16,
+      110
+    ],
+    "splitChance": 0.3
+  },
+  "dataset": {
+    "trainSamples": 60000,
+    "valShapes": 1200,
+    "testShapes": 3000,
+    "stressShapes": 1500,
+    "trainFullShare": 0.3,
+    "trainMinFraction": 0.2,
+    "curveFractions": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1
+    ]
+  },
+  "preprocess": {
+    "size": 28,
+    "box": 22,
+    "radius": 0.9
+  },
+  "splits": [
+    {
+      "split": "train",
+      "shapes": 60000,
+      "images": 60000,
+      "complete": 17848,
+      "seeds": "1000000 … 1059999",
+      "fingerprint": "f1dae75a-1014e125",
+      "perClass": {
+        "circulo": 20000,
+        "quadrado": 20000,
+        "triangulo": 20000
+      }
+    },
+    {
+      "split": "val",
+      "shapes": 1200,
+      "images": 9600,
+      "complete": 1200,
+      "seeds": "2000000 … 2001199",
+      "fingerprint": "d6f1f012-a31c8645",
+      "perClass": {
+        "circulo": 3200,
+        "quadrado": 3200,
+        "triangulo": 3200
+      }
+    },
+    {
+      "split": "test",
+      "shapes": 3000,
+      "images": 24000,
+      "complete": 3000,
+      "seeds": "3000000 … 3002999",
+      "fingerprint": "66c08640-b2ec0305",
+      "perClass": {
+        "circulo": 8000,
+        "quadrado": 8000,
+        "triangulo": 8000
+      }
+    },
+    {
+      "split": "stress",
+      "shapes": 1500,
+      "images": 12000,
+      "complete": 1500,
+      "seeds": "4000000 … 4001499",
+      "fingerprint": "63f43c2b-a2ec7865",
+      "perClass": {
+        "circulo": 4000,
+        "quadrado": 4000,
+        "triangulo": 4000
+      }
+    }
+  ]
+}

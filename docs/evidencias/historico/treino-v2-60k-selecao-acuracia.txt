@@ -1,0 +1,33 @@
+$ bun run src/cli/train.ts --train "60000" --epochs "20" --patience "5" --out "models/exp-60k.json"
+Hand Drawing Shape Guesser · treino
+Arquitetura 784 → 128 → 64 → 3 · semente 1 · lote 64 · lr 0.002
+Dataset: 60000 imagens de treino (f1dae75a-1014e125), 9600 de validação (d6f1f012-a31c8645) em 5.2 s
+
+ época  lr        loss treino  acc treino  loss val  acc val (30–100%)  acc val (100%)
+    1  1.99e-3       0.1449       94.3%    0.0854              96.8%           99.8%  13.2 s ★ melhor
+    2  1.95e-3       0.0680       97.5%    0.0919              96.9%           99.9%  12.3 s ★ melhor
+    3  1.90e-3       0.0547       97.9%    0.0832              97.0%          100.0%  11.8 s ★ melhor
+    4  1.82e-3       0.0474       98.2%    0.0703              97.5%           99.9%  11.5 s ★ melhor
+    5  1.72e-3       0.0430       98.3%    0.0616              97.8%          100.0%  11.3 s ★ melhor
+    6  1.61e-3       0.0359       98.6%    0.0632              97.8%          100.0%  11.0 s
+    7  1.48e-3       0.0331       98.7%    0.0826              97.4%           99.8%  12.6 s
+    8  1.34e-3       0.0291       98.8%    0.0662              97.8%           99.9%  14.8 s
+    9  1.20e-3       0.0271       98.9%    0.0658              97.9%          100.0%  10.6 s ★ melhor
+   10  1.05e-3       0.0230       99.1%    0.0630              98.1%          100.0%  10.7 s ★ melhor
+   11  9.02e-4       0.0194       99.2%    0.0787              97.7%          100.0%  10.8 s
+   12  7.57e-4       0.0179       99.3%    0.0730              98.0%          100.0%  10.7 s
+   13  6.19e-4       0.0145       99.4%    0.0732              98.1%           99.9%  10.8 s
+   14  4.92e-4       0.0121       99.5%    0.0798              98.1%           99.9%  11.0 s
+   15  3.78e-4       0.0104       99.6%    0.0851              98.1%          100.0%  10.8 s ★ melhor
+   16  2.82e-4       0.0089       99.6%    0.0902              98.0%          100.0%  11.3 s
+   17  2.04e-4       0.0079       99.7%    0.0950              98.1%          100.0%  14.4 s ★ melhor
+   18  1.47e-4       0.0070       99.7%    0.0987              98.1%          100.0%  14.2 s ★ melhor
+   19  1.12e-4       0.0063       99.7%    0.1004              98.0%          100.0%  11.3 s
+   20  1.00e-4       0.0060       99.8%    0.1054              98.2%          100.0%  11.8 s ★ melhor
+
+Fim das 20 épocas.
+Melhor época: 20 · validação 98.2% (30–100% do traço), 100.0% (completo)
+Parâmetros: 108.931 · tempo de treino 237 s
+Modelo salvo em models/exp-60k.json
+Curva de loss por época: reports/train_2026-12-03_21-43-32.csv
+Gráficos: reports/train_2026-12-03_21-43-32_loss.svg e _acc.svg
